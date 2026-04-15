@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nomaya</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe0f0, #ffd6ff, #fff0d6);
+  color: #5b2b45;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  font-size: 18px;
+  opacity: 0.75;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.intro-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.gift-box {
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.gift-icon {
+  font-size: 80px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-8px); }
+}
+
+.open-btn {
+  background: linear-gradient(90deg,#ff6bb5,#ff9ad6);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.main-content {
+  display: none;
+  max-width: 700px;
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+.show { display: block; }
+
+.hero, .message-box {
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 25px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: #d63384;
+}
+
+.message-text {
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.footer {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="intro-screen" id="introScreen">
+  <div class="gift-box">
+    <div class="gift-icon">🎁</div>
+    <h1>For Nomaya Lithara</h1>
+    <p>A little birthday surprise just for you ✨</p>
+    <button class="open-btn" onclick="openGift()">Open Your Gift</button>
+  </div>
+</div>
+
+<div class="main-content" id="mainContent">
+  <div class="hero">
+    <h1>Happy Birthday Nomaya Lithara 🎂</h1>
+  </div>
+
+  <div class="message-box">
+    <div class="message-text" id="typedMessage"></div>
+  </div>
+
+  <div class="footer">Made with love 💖</div>
+</div>
+
+<script>
+
+// hearts
+const hearts = document.getElementById("hearts");
+
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (5 + Math.random()*5) + "s";
+  hearts.appendChild(h);
+
+  setTimeout(() => h.remove(), 10000);
+}, 400);
+
+// 💌 MESSAGE FOR NOMAYA
+const message = `Hi Nomaya,
+
+Happy Birthday to you 💖
+
+I hope your day is filled with happiness, laughter, and all the things you love. May this new year of your life bring you more beautiful moments, success, and endless smiles.
+
+Even though today is special for both of you, I just wanted to take a moment to wish you separately, because you deserve your own special message too.
+
+You seem like a really kind and lovely person, and I truly wish you a life full of happiness, peace, and good memories.
+
+Keep smiling, keep shining, and always be yourself.
+
+Once again,
+Happy Birthday Nomaya 🎂✨`;
+
+let i = 0;
+let started = false;
+
+function typeMessage() {
+  const box = document.getElementById("typedMessage");
+
+  if (i < message.length) {
+    box.textContent += message.charAt(i);
+    i++;
+    setTimeout(typeMessage, 35);
+  }
+}
+
+function openGift() {
+  document.getElementById("introScreen").style.display = "none";
+  document.getElementById("mainContent").classList.add("show");
+
+  if (!started) {
+    started = true;
+    typeMessage();
+  }
+}
+
+</script>
+
+</body>
+</html>
